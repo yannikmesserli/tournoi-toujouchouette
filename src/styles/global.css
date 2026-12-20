@@ -297,7 +297,7 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
   --tilt-x: 0deg;
   --tilt-y: 0deg;
   align-self: center;
-  aspect-ratio: 760 / 690;
+  aspect-ratio: 760 / var(--map-h, 690);
   justify-self: center;
   max-height: min(710px, calc(100vh - var(--bar-h) - 30px));
   max-width: 782px;
@@ -324,7 +324,8 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
   cursor: pointer;
   display: flex;
   filter: drop-shadow(0 10px 11px rgba(0, 0, 0, 0.3));
-  height: 33.8%;
+  /* 233px of the 760×690 map; taller maps (8 hexes) keep the same hex size. */
+  height: calc(233.2 / var(--map-h, 690) * 100%);
   justify-content: center;
   left: calc(var(--x) * 1%);
   padding: 20px 16px 26px;
@@ -335,6 +336,7 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
   transform: translate(-50%, -50%);
   transition: filter 0.2s ease, transform 0.2s ease;
   width: 35.42%;
+  z-index: var(--z, auto);
 }
 .zone-card::before {
   background: linear-gradient(
