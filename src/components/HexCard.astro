@@ -7,11 +7,13 @@ interface Props {
   lang: Lang;
   x?: number;
   y?: number;
+  /** Stacking order on the map (hexes whose figures overflow upwards sit below their neighbours). */
+  z?: number;
   /** Render as a standalone (non-positioned) hex, e.g. on the tournament page. */
   standalone?: boolean;
 }
 
-const { tournament, lang, x = 50, y = 50, standalone = false } = Astro.props;
+const { tournament, lang, x = 50, y = 50, z, standalone = false } = Astro.props;
 const { title, color, icon, image, imageFront, days, openAccess, ready } = tournament.data;
 const layered = Boolean(image && imageFront);
 const seats = seatInfo(tournament, lang);
@@ -32,7 +34,7 @@ const ariaPrefix = [title, dayLabel, price].filter(Boolean).join(' â€” ') + ' â€
     { 'has-art': image && !layered, 'has-layers': layered, standalone, full: seats.full, soon: !ready },
   ]}
   href={linked ? routes.tournament(lang, tournament.id) : undefined}
-  style={`--x:${x}; --y:${y}; --zone-color:${color};${image ? ` --zone-image:url("${url(image)}");` : ''}`}
+  style={`--x:${x}; --y:${y};${z === undefined ? '' : ` --z:${z};`} --zone-color:${color};${image ? ` --zone-image:url("${url(image)}");` : ''}`}
   aria-label={standalone ? undefined : ariaPrefix + statusLabel}
   aria-disabled={!ready && !standalone ? 'true' : undefined}
   data-seats={live ? tournament.id : undefined}
