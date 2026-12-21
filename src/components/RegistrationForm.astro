@@ -33,7 +33,7 @@ const messages = { confirmed: f.confirmed, waitlist: f.waitlist, error: f.error,
         <span>{f.tournament} *</span>
         <select name="tournament" required>
           <option value="" disabled selected>{f.choose}</option>
-          {options.map(x => <option value={x.id}>{x.data.title}</option>)}
+          {options.map(x => <option value={x.id}>{x.data.game ? `${x.data.title} (${x.data.game})` : x.data.title}</option>)}
         </select>
       </label>
     )

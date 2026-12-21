@@ -1,5 +1,6 @@
 ---
-title: "The 9th Age"
+title: "Chouettehammer"
+game: "The 9th Age"
 tagline: "Tournoi individuel en 4 parties · règles ETC"
 order: 2
 seats: 20

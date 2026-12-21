@@ -17,7 +17,7 @@ interface Props {
 const { lang, tournament, prev, next } = Astro.props;
 const t = ui[lang];
 const tt = t.tournament;
-const { title, tagline, color, days, openAccess, registrationUrl, price } = tournament.data;
+const { title, game, tagline, color, days, openAccess, registrationUrl, price } = tournament.data;
 const priceText = priceLabel(tournament, lang);
 const { Content } = await render(tournament.body);
 const seats = seatInfo(tournament, lang);
@@ -40,7 +40,7 @@ const alternates = Object.fromEntries(LANGS.map(l => [l, routes.tournament(l, to
   lang={lang}
   alternates={alternates}
   title={`${title} · ${t.eventName} ${t.organizerShort}`}
-  description={tt.description(title, dayLabel)}
+  description={tt.description(game ? `${title} (${game})` : title, dayLabel)}
 >
   <section class="overview-view tournament-view" style={`--zone-color:${color}`}>
     <div class="info-panel">
@@ -48,6 +48,7 @@ const alternates = Object.fromEntries(LANGS.map(l => [l, routes.tournament(l, to
         <a class="back-button" href={`${routes.home(lang)}#tournois`}><span aria-hidden="true">←</span> {tt.allTournaments}</a>
         <p class="eyebrow">{openAccess ? tt.openArea : tt.tournament} · {dayLabel}</p>
         <h1>{title}</h1>
+        {game && <p class="tournament-game">{game}</p>}
         {tagline && <p class="overview-intro">{tagline}</p>}
 
         <div class="fact-grid">

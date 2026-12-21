@@ -154,6 +154,7 @@ const alternates = Object.fromEntries(LANGS.map(l => [l, routes.home(l)])) as Re
                     <span class="tournament-copy">
                       <strong>{x.data.title}</strong>
                       <span>
+                        {x.data.game && <>{x.data.game} · </>}
                         {formatDays(x.data.days, lang)}
                         {price && x.data.ready && <> · <b class="tournament-price">{price}</b></>}
                       </span>
