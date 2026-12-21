@@ -1,8 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Placeholder logo: replace with the Ludothèque Toujouchouette logo -->
-  <polygon points="16,4 48,4 62,32 48,60 16,60 2,32" fill="#0c2632" stroke="#67d3e1" stroke-width="3"/>
-  <circle cx="24" cy="30" r="8" fill="#f6fbfd"/><circle cx="40" cy="30" r="8" fill="#f6fbfd"/>
-  <circle cx="24" cy="30" r="3.5" fill="#061720"/><circle cx="40" cy="30" r="3.5" fill="#061720"/>
-  <path d="M29 39 L32 45 L35 39 Z" fill="#ffc72c"/>
-  <path d="M15 20 L22 23 M49 20 L42 23" stroke="#67d3e1" stroke-width="3" stroke-linecap="round"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="17 78 263.6 263.6">
+  <defs>
+    <style>
+      .st0 {
+        fill: none;
+      }
+
+      .st1 {
+        stroke-width: 7px;
+      }
+
+      .st1, .st2, .st3 {
+        stroke-miterlimit: 1.2;
+      }
+
+      .st1, .st2, .st4 {
+        stroke: #67d3e1;
+      }
+
+      .st1, .st5, .st3 {
+        fill: #fff;
+      }
+
+      .st2 {
+        stroke-width: 4.7px;
+      }
+
+      .st2, .st6 {
+        stroke-linecap: round;
+      }
+
+      .st6 {
+        fill: #facd00;
+      }
+
+      .st6, .st3 {
+        stroke: #000;
+      }
+
+      .st6, .st3, .st4 {
+        stroke-width: 6.4px;
+      }
+
+      .st6, .st4 {
+        stroke-linejoin: round;
+      }
+
+      .st7 {
+        clip-path: url(#clippath);
+      }
+
+      .st4 {
+        fill: #67d3e1;
+      }
+    </style>
+    <clipPath id="clippath">
+      <circle class="st0" cx="148.8" cy="209.8" r="126.7"/>
+    </clipPath>
+  </defs>
+  <circle class="st1" cx="148.8" cy="209.8" r="126.7"/>
+  <g class="st7">
+    <path class="st4" d="M14.5,165.6c26.2-58.1,84.3-84.3,134.3-84.3s108.1,26.2,134.3,84.3c-38.9-46.5-97.1-56.7-134.3-21.8-37.2-34.9-95.3-24.7-134.3,21.8Z"/>
+  </g>
+  <path class="st2" d="M148.8,141.7v36.9"/>
+  <g id="left-eye">
+    <circle class="st3" cx="99.4" cy="210.6" r="51.2"/>
+    <circle cx="99.4" cy="210.6" r="41.3"/>
+    <circle class="st5" cx="118" cy="196.1" r="9.3"/>
+  </g>
+  <g id="right-eye">
+    <circle class="st3" cx="198.2" cy="210.6" r="51.2"/>
+    <circle cx="198.2" cy="210.6" r="41.3"/>
+    <circle class="st5" cx="188.9" cy="196.1" r="9.3"/>
+  </g>
+  <path class="st6" d="M135.4,233.9l13.4-4.4,13.4,4.4c0,8.7-5.8,34.9-13.4,39.2-7.6-4.4-13.4-30.5-13.4-39.2Z"/>
 </svg>
