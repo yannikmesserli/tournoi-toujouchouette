@@ -1,5 +1,6 @@
 ---
-title: "SAGA"
+title: "Tournoi d'Athénaz"
+game: "SAGA"
 tagline: "Escarmouche à l'époque romaine"
 order: 8
 seats: 16

@@ -1,5 +1,6 @@
 ---
-title: "Bataille Empire"
+title: "La Chouette impérial"
+game: "Bataille Empire"
 tagline: "Empire contre Coalition · 3 parties dont une en double · 15 mm"
 order: 4
 seats: 16

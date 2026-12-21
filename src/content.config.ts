@@ -14,6 +14,8 @@ const tournaments = defineCollection({
   loader: glob({ pattern: '*/fr.md', base, generateId: folderId }),
   schema: z.object({
     title: z.string(),
+    /** Game played, shown as a subtitle under the tournament's own name (e.g. "Blood Bowl"). */
+    game: z.string().optional(),
     /** Short line shown under the title on the tournament page. */
     tagline: z.string().optional(),
     /** Display order; the first 7 fill the hex map (7th = centre hex). */
