@@ -8,7 +8,13 @@ days: [sam, dim]
 color: "#3d7bd9"
 icon: "🦅"
 image: "/hexes/bataille-empire-field.webp"
-imageFront: "/hexes/bataille-empire-figures.webp"
+figures: # back to front, see src/content.config.ts
+  - { src: "/hexes/bataille-empire/general.webp", x: 456, y: 162, w: 301, depth: 0.6, lift: 4, speed: 0.5, tilt: -1 }
+  - { src: "/hexes/bataille-empire/redcoat.webp", x: 851, y: 270, w: 244, depth: 0.8, lift: 3, speed: 0.42, tilt: -2 }
+  - { src: "/hexes/bataille-empire/fusilier.webp", x: 182, y: 255, w: 239, depth: 0.9, lift: 3, speed: 0.35, tilt: 2 }
+  - { src: "/hexes/bataille-empire/dice-back.webp", x: 859, y: 602, w: 216, depth: 1.5, lift: 8, speed: 0.38, tilt: 14 }
+  - { src: "/hexes/bataille-empire/dice-front.webp", x: 743, y: 655, w: 208, depth: 1.8, lift: 9, speed: 0.52, tilt: -12 }
+  - { src: "/hexes/bataille-empire/cannon.webp", x: 191, y: 599, w: 451, depth: 1.4, lift: 3, speed: 0.6, tilt: 1 }
 openAccess: false
 price: 20
 ---

@@ -423,24 +423,49 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
 .zone-card.has-art strong { text-shadow: 0 2px 5px rgba(0, 0, 0, 0.75); }
 .zone-card.has-art .zone-seats { color: rgba(238, 248, 251, 0.85); margin-top: 3px; }
 
-/* Layered artwork (`image` + `imageFront`): hex field in the coloured frame + pop-out figures */
-.zone-card.has-layers { --px: 0; --py: 0; --lift: 0%; --pop: 1; align-items: flex-end; }
+/* Layered artwork (`image` + `figures`): hex field in the coloured frame + pop-out figures.
+   Each figure sits in a 1200×1250 frame spanning the hex width, bottom-aligned, and moves on
+   hover with its own parallax depth, lift, tilt and speed (set per figure in fr.md). */
+.zone-card.has-layers { --px: 0; --py: 0; --hover: 0; align-items: flex-end; }
 .zone-card.has-layers::after { background: var(--zone-image) center / 100% 100% no-repeat; }
-.zone-card.has-layers:hover, .zone-card.has-layers:focus-visible { --lift: 3%; --pop: 1.03; }
+.zone-card.has-layers:hover, .zone-card.has-layers:focus-visible { --hover: 1; }
 .zone-art-front {
+  /* At rest the figures shrink (around their base) to the scale of the diorama, and grow back to full size on hover. */
+  --rest-scale: 0.55;
+  aspect-ratio: 1200 / 1250;
   bottom: 13px;
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
-  height: auto;
+  container-type: inline-size;
   left: 5px;
   pointer-events: none;
   position: absolute;
-  transform: translate(calc(var(--px) * 1.8%), calc(var(--py) * 1.2% - var(--lift))) scale(var(--pop));
-  transform-origin: 50% 80%;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
   width: calc(100% - 10px);
   z-index: 0;
 }
-.zone-card.has-layers:hover .zone-art-front, .zone-card.has-layers:focus-visible .zone-art-front {
+/* The outer box shrinks at rest (towards its anchor, by default its base); the image inside follows the
+   pointer, lifts and tilts on hover. */
+.zone-figure {
+  left: calc(var(--fx) / 1200 * 100%);
+  position: absolute;
+  top: calc(var(--fy) / 1250 * 100%);
+  transform: scale(calc(var(--rest-scale) + (1 - var(--rest-scale)) * var(--hover)));
+  transform-origin: 50% 80%;
+  transition: transform var(--speed) cubic-bezier(0.2, 0.8, 0.2, 1);
+  width: calc(var(--fw) / 1200 * 100%);
+}
+/* 1 frame px = 100cqw / 1200 on both axes. */
+.zone-figure[style*='--ax'] { transform-origin: calc((var(--ax) - var(--fx)) / 1200 * 100cqw) calc((var(--ay) - var(--fy)) / 1200 * 100cqw); }
+.zone-figure img {
+  display: block;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
+  height: auto;
+  transform:
+    translate(calc(var(--px) * var(--depth) * 1.8cqw), calc((var(--py) * var(--depth) * 1.2 - var(--lift) * var(--hover)) * 1cqw))
+    rotate(calc(var(--tilt) * var(--hover)));
+  transform-origin: 50% 80%;
+  transition: transform var(--speed) cubic-bezier(0.2, 0.8, 0.2, 1), filter var(--speed) ease;
+  width: 100%;
+}
+.zone-card.has-layers:hover .zone-figure img, .zone-card.has-layers:focus-visible .zone-figure img {
   filter: drop-shadow(0 14px 10px rgba(0, 0, 0, 0.55));
 }
 .zone-card.has-layers .zone-card-copy {
@@ -584,6 +609,7 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
 @media (prefers-reduced-motion: reduce) {
   .overview-planet { animation: none; }
   .constellation-tilt { transform: none; }
+  .zone-figure, .zone-figure img { transition: none; }
 }
 
 /* ───────────── Language switcher ───────────── */

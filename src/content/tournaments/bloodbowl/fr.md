@@ -7,7 +7,11 @@ days: [sam]
 color: "#e4572e"
 icon: "🏈"
 image: "/hexes/bloodbowl-field.webp"
-imageFront: "/hexes/bloodbowl-figures.webp"
+figures: # back to front, see src/content.config.ts
+  - { src: "/hexes/bloodbowl/ball.webp", x: 593, y: 54, w: 121, depth: 1.8, lift: 9, speed: 0.7, tilt: 25, anchor: { x: 450, y: 760 } }
+  - { src: "/hexes/bloodbowl/orc-back.webp", x: 724, y: 287, w: 290, depth: 0.7, lift: 3, speed: 0.35, tilt: 2 }
+  - { src: "/hexes/bloodbowl/leap.webp", x: 179, y: 164, w: 541, depth: 1.2, lift: 5, speed: 0.45, tilt: -3 }
+  - { src: "/hexes/bloodbowl/orc-front.webp", x: 758, y: 636, w: 289, depth: 1.5, lift: 4, speed: 0.55, tilt: -2 }
 openAccess: false
 price: 20
 ---
