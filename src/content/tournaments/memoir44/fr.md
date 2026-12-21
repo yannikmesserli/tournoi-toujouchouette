@@ -11,3 +11,4 @@ ready: false
 ---
 
 Le règlement et les informations détaillées de ce tournoi seront bientôt disponibles.
+Il y aura 5 batailles
