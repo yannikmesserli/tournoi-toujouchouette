@@ -299,8 +299,9 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
   align-self: center;
   aspect-ratio: 760 / var(--map-h, 690);
   justify-self: center;
+  /* Width also capped by the height limit, so a taller map (8 hexes) shrinks instead of squashing the hexes. */
   max-height: min(710px, calc(100vh - var(--bar-h) - 30px));
-  max-width: 782px;
+  max-width: min(782px, calc(min(710px, 100vh - var(--bar-h) - 30px) * 760 / var(--map-h, 690)));
   perspective: 1100px;
   position: relative;
   width: 100%;
@@ -365,7 +366,7 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
   filter: drop-shadow(0 10px 11px rgba(0, 0, 0, 0.3)) drop-shadow(0 0 19px color-mix(in srgb, var(--zone-color) 75%, transparent));
   outline: none;
   transform: translate(-50%, -50%) scale(1.07);
-  z-index: 5;
+  z-index: 20;
 }
 .zone-card-copy { display: block; position: relative; width: 100%; z-index: 1; }
 .zone-card .zone-icon { display: block; font-size: clamp(22px, 2.2vw, 36px); margin-bottom: 6px; }
@@ -511,7 +512,7 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
   .overview-view { grid-template-columns: minmax(420px, 0.78fr) minmax(720px, 1.22fr); max-width: 1760px; }
   .info-panel { max-width: 600px; }
   .info-panel h1 { font-size: clamp(64px, 4vw, 78px); }
-  .zone-constellation { max-height: min(840px, calc(100vh - 120px)); max-width: 925px; }
+  .zone-constellation { max-height: min(840px, calc(100vh - 120px)); max-width: min(925px, calc(min(840px, 100vh - 120px) * 760 / var(--map-h, 690))); }
   .zone-card strong { font-size: 20px; }
   .zone-card .zone-seats { font-size: 12px; }
   .zone-card .zone-days { font-size: 10.5px; }
