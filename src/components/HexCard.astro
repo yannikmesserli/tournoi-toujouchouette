@@ -14,8 +14,8 @@ interface Props {
 }
 
 const { tournament, lang, x = 50, y = 50, z, standalone = false } = Astro.props;
-const { title, color, icon, image, imageFront, days, openAccess, ready } = tournament.data;
-const layered = Boolean(image && imageFront);
+const { title, color, icon, image, figures, days, openAccess, ready } = tournament.data;
+const layered = Boolean(image && figures?.length);
 const seats = seatInfo(tournament, lang);
 const dayLabel = formatDays(days, lang);
 const price = priceLabel(tournament, lang);
@@ -42,7 +42,16 @@ const ariaPrefix = [title, dayLabel, price].filter(Boolean).join(' â€” ') + ' â€
 >
   {
     layered && (
-      <img class="zone-art-front" src={url(imageFront!)} alt="" aria-hidden="true" decoding="async" />
+      <span class="zone-art-front" aria-hidden="true">
+        {figures!.map(f => (
+          <span
+            class="zone-figure"
+            style={`--fx:${f.x}; --fy:${f.y}; --fw:${f.w}; --depth:${f.depth}; --lift:${f.lift}; --speed:${f.speed}s; --tilt:${f.tilt}deg;${f.anchor ? ` --ax:${f.anchor.x}; --ay:${f.anchor.y};` : ''}`}
+          >
+            <img src={url(f.src)} alt="" decoding="async" />
+          </span>
+        ))}
+      </span>
     )
   }
   <span class="zone-card-copy">
@@ -64,7 +73,7 @@ const ariaPrefix = [title, dayLabel, price].filter(Boolean).join(' â€” ') + ' â€
 </Tag>
 
 <script>
-  // Layered artwork: the foreground figures follow the pointer (parallax) for a 3D feel.
+  // Layered artwork: each foreground figure follows the pointer (parallax) at its own depth, for a 3D feel.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     for (const card of document.querySelectorAll<HTMLElement>('.zone-card.has-layers')) {
       card.addEventListener('pointermove', e => {

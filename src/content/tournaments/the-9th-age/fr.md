@@ -8,7 +8,16 @@ days: [sam, dim]
 color: "#8062a8"
 icon: "⚔️"
 image: "/hexes/the-9th-age-field.webp"
-imageFront: "/hexes/the-9th-age-figures.webp"
+figures: # back to front, see src/content.config.ts
+  - { src: "/hexes/the-9th-age/archer.webp", x: 666, y: 278, w: 172, depth: 0.6, lift: 3, speed: 0.3, tilt: 0 }
+  - { src: "/hexes/the-9th-age/die-1.webp", x: 559, y: 595, w: 86, depth: 1.4, lift: 7, speed: 0.35, tilt: 18 }
+  - { src: "/hexes/the-9th-age/die-2.webp", x: 639, y: 623, w: 86, depth: 1.7, lift: 9, speed: 0.5, tilt: -22 }
+  - { src: "/hexes/the-9th-age/knight.webp", x: 177, y: 208, w: 332, depth: 1.1, lift: 4, speed: 0.5, tilt: 2 }
+  - { src: "/hexes/the-9th-age/die-5.webp", x: 476, y: 638, w: 88, depth: 1.3, lift: 8, speed: 0.46, tilt: -12 }
+  - { src: "/hexes/the-9th-age/die-3.webp", x: 559, y: 683, w: 91, depth: 1.9, lift: 8, speed: 0.42, tilt: 14 }
+  - { src: "/hexes/the-9th-age/die-4.webp", x: 650, y: 713, w: 92, depth: 1.6, lift: 10, speed: 0.58, tilt: -16 }
+  - { src: "/hexes/the-9th-age/boar-rider.webp", x: 823, y: 428, w: 312, depth: 1.5, lift: 5, speed: 0.6, tilt: -3 }
+  - { src: "/hexes/the-9th-age/orc-warrior.webp", x: 880, y: 860, w: 224, depth: 0.7, lift: 3, speed: 0.4, tilt: -2 }
 openAccess: false
 price: 50
 ---
