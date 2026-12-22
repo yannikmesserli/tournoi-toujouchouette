@@ -19,7 +19,7 @@ type Dict = {
   nav: { menu: string; sections: string; home: string; language: string };
   seats: {
     openAccess: (n: number) => string;
-    free: (free: number, total: number) => string;
+    taken: (taken: number, total: number) => string;
     full: string;
     openShort: string;
   };
@@ -79,7 +79,7 @@ type Dict = {
     openArea: string;
     dates: string;
     seats: string;
-    seatsFree: (n: number) => string;
+    seatsTaken: (n: number) => string;
     seatsApprox: (n: number) => string;
     seatsTotal: (n: number) => string;
     register: string;
@@ -143,7 +143,7 @@ export const ui: Record<Lang, Dict> = {
     nav: { menu: 'Menu', sections: 'Sections', home: "Retour à l'accueil", language: 'Langue' },
     seats: {
       openAccess: n => `Accès libre · ${n} places`,
-      free: (f, t) => `${f} / ${t} places libres`,
+      taken: (n, t) => `${n} / ${t} places prises`,
       full: 'Complet',
       openShort: 'Accès libre',
     },
@@ -194,7 +194,7 @@ export const ui: Record<Lang, Dict> = {
       foodTbd: 'Menu, horaires et tarifs à venir.',
       registrationTitle: 'Réservez votre place',
       registrationText:
-        "Les places sont limitées pour chaque tournoi. Le nombre de places libres est affiché sur chaque hexagone de la carte. L'espace jeux de société est en accès libre.",
+        "Les places sont limitées pour chaque tournoi. Le nombre de places prises est affiché sur chaque hexagone de la carte. L'espace jeux de société est en accès libre.",
       registrationTbd: 'Ouverture des inscriptions bientôt.',
       contactTitle: 'Une question ?',
       contactText: "L'événement est organisé par la",
@@ -208,7 +208,7 @@ export const ui: Record<Lang, Dict> = {
       openArea: 'Espace libre',
       dates: 'Dates',
       seats: 'Places',
-      seatsFree: n => `${n} places libres`,
+      seatsTaken: n => `${n} places prises`,
       seatsApprox: n => `Environ ${n} places de jeu`,
       seatsTotal: n => `Sur ${n} places au total`,
       register: "S'inscrire",
@@ -272,7 +272,7 @@ export const ui: Record<Lang, Dict> = {
     nav: { menu: 'Menu', sections: 'Sections', home: 'Back to home', language: 'Language' },
     seats: {
       openAccess: n => `Free access · ${n} seats`,
-      free: (f, t) => `${f} / ${t} seats left`,
+      taken: (n, t) => `${n} / ${t} seats taken`,
       full: 'Full',
       openShort: 'Free access',
     },
@@ -323,7 +323,7 @@ export const ui: Record<Lang, Dict> = {
       foodTbd: 'Menu, hours and prices coming soon.',
       registrationTitle: 'Book your seat',
       registrationText:
-        'Seats are limited for each tournament. The number of seats left is shown on each hexagon of the map. The board game area is free access.',
+        'Seats are limited for each tournament. The number of seats taken is shown on each hexagon of the map. The board game area is free access.',
       registrationTbd: 'Registration opens soon.',
       contactTitle: 'Any questions?',
       contactText: 'The event is organised by the',
@@ -337,7 +337,7 @@ export const ui: Record<Lang, Dict> = {
       openArea: 'Open area',
       dates: 'Dates',
       seats: 'Seats',
-      seatsFree: n => `${n} seats left`,
+      seatsTaken: n => `${n} seats taken`,
       seatsApprox: n => `About ${n} play seats`,
       seatsTotal: n => `Out of ${n} seats in total`,
       register: 'Register',

@@ -9,20 +9,22 @@ export type SeatInput = { seats: number; registered: number; openAccess: boolean
 export function seatInfo({ seats, registered, openAccess }: SeatInput, lang: Lang) {
   const s = ui[lang].seats;
   const tt = ui[lang].tournament;
-  const free = Math.max(0, seats - registered);
+  const taken = Math.min(seats, Math.max(0, registered));
+  const free = seats - taken;
   const full = !openAccess && free === 0;
   return {
     free,
+    taken,
     total: seats,
     percentTaken: seats ? Math.min(100, Math.round((registered / seats) * 100)) : 0,
     full,
-    /** "8 / 12 places libres" (hex aria-label). */
-    label: openAccess ? s.openAccess(seats) : s.free(free, seats),
+    /** "4 / 12 places prises" (hex aria-label). */
+    label: openAccess ? s.openAccess(seats) : s.taken(taken, seats),
     /** Each place a seat count is displayed, keyed by the `data-seats-text` attribute value. */
     texts: {
-      hex: full ? s.full : openAccess ? s.openAccess(seats) : s.free(free, seats),
-      row: openAccess ? s.openShort : full ? s.full : `${free} / ${seats}`,
-      fact: openAccess ? s.openShort : full ? s.full : tt.seatsFree(free),
+      hex: full ? s.full : openAccess ? s.openAccess(seats) : s.taken(taken, seats),
+      row: openAccess ? s.openShort : full ? s.full : `${taken} / ${seats}`,
+      fact: openAccess ? s.openShort : full ? s.full : tt.seatsTaken(taken),
       factTotal: openAccess ? tt.seatsApprox(seats) : tt.seatsTotal(seats),
     },
   };
