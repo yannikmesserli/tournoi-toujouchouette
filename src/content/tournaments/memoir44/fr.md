@@ -1,6 +1,6 @@
 ---
-title: "Memoir'44"
-game: "Operazione Civetta"
+title: "Operazione Civetta"
+game: "Memoir'44"
 order: 3
 seats: 8
 registered: 0
@@ -24,6 +24,7 @@ figures: # back to front, see src/content.config.ts
   - { src: "/hexes/memoir44/token-german.webp", x: 319, y: 941, w: 109, depth: 1.8, lift: 9, speed: 0.44, tilt: -25 }
   - { src: "/hexes/memoir44/barbed-wire.webp", x: 536, y: 893, w: 186, depth: 1.7, lift: 5, speed: 0.56, tilt: -4 }
 openAccess: false
+price: 0
 ---
 
 Le règlement et les informations détaillées de ce tournoi seront bientôt disponibles.

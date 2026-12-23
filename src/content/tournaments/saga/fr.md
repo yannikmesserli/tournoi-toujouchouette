@@ -1,6 +1,6 @@
 ---
-title: "SAGA antique"
-game: "Tournoi Athéna"
+title: "Tournoi Athéna"
+game: "SAGA antique"
 tagline: "Escarmouche à l'époque romaine"
 order: 8
 seats: 16

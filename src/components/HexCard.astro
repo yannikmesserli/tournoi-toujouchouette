@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { tournament, lang, x = 50, y = 50, z, standalone = false } = Astro.props;
-const { title, color, icon, image, figures, days, openAccess, ready } = tournament.data;
+const { title, game, color, icon, image, figures, days, openAccess, ready } = tournament.data;
 const layered = Boolean(image && figures?.length);
 const seats = seatInfo(tournament, lang);
 const dayLabel = formatDays(days, lang);
@@ -25,7 +25,7 @@ const Tag = linked ? 'a' : 'div';
 const statusLabel = !ready ? ui[lang].comingSoon : seats.texts.hex;
 // Live seat counts from the registrations sheet (src/scripts/live-seats.ts), only for bookable tournaments.
 const live = ready && !openAccess;
-const ariaPrefix = [title, dayLabel, price].filter(Boolean).join(' — ') + ' — ';
+const ariaPrefix = [title, game, dayLabel, price].filter(Boolean).join(' — ') + ' — ';
 ---
 
 <Tag
@@ -57,6 +57,7 @@ const ariaPrefix = [title, dayLabel, price].filter(Boolean).join(' — ') + ' �
   <span class="zone-card-copy">
     <span class="zone-icon" aria-hidden="true">{icon}</span>
     <strong>{title}</strong>
+    {game && <span class="zone-game">{game}</span>}
     <small class="zone-seats" data-seats-text={live ? 'hex' : undefined}>{statusLabel}</small>
     <span class="zone-tags">
       <span class="zone-days">{dayLabel}</span>

@@ -1,6 +1,6 @@
 ---
-title: "Blood Bowl"
-game: "Chouette bowl"
+title: "Chouette bowl"
+game: "Blood Bowl"
 order: 1
 seats: 12
 registered: 0

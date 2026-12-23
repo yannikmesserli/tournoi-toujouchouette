@@ -1,6 +1,6 @@
 ---
-title: "Bolt Action"
-game: "Opération Chouette"
+title: "Opération Chouette"
+game: "Bolt Action"
 order: 5
 seats: 12
 registered: 0

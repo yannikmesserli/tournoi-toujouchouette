@@ -330,7 +330,7 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
   height: calc(233.2 / var(--map-h, 690) * 100%);
   justify-content: center;
   left: calc(var(--x) * 1%);
-  padding: 20px 16px 26px;
+  padding: 20px 6px 26px;
   position: absolute;
   text-align: center;
   text-decoration: none;
@@ -371,15 +371,16 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
 }
 .zone-card-copy { display: block; position: relative; width: 100%; z-index: 1; }
 .zone-card .zone-icon { display: block; font-size: clamp(22px, 2.2vw, 36px); margin-bottom: 6px; }
-.zone-card strong { display: block; font-size: clamp(13px, 1.1vw, 17px); line-height: 1.12; }
-.zone-card .zone-seats { color: var(--muted); display: block; font-size: 10.5px; margin-top: 6px; }
+.zone-card strong { display: block; font-size: clamp(11px, 0.9vw, 14px); line-height: 1.12; white-space: nowrap; }
+.zone-card .zone-game { color: color-mix(in srgb, var(--zone-color) 45%, white); display: block; font-size: clamp(8px, 0.62vw, 10px); font-weight: 800; letter-spacing: 0.06em; margin-top: 2px; white-space: nowrap; text-transform: uppercase; }
+.zone-card .zone-seats { color: var(--muted); display: block; font-size: 9.5px; margin-top: 5px; }
 .zone-card .zone-days {
   background: color-mix(in srgb, var(--zone-color) 20%, transparent);
   border: 1px solid color-mix(in srgb, var(--zone-color) 55%, transparent);
   border-radius: 999px;
   color: color-mix(in srgb, var(--zone-color) 45%, white);
   display: inline-block;
-  font-size: 9.5px;
+  font-size: 8.5px;
   font-weight: 800;
   letter-spacing: 0.08em;
   margin-top: 6px;
@@ -397,7 +398,7 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
   border-radius: 999px;
   color: #ffe08a;
   display: inline-block;
-  font-size: 9.5px;
+  font-size: 8.5px;
   font-weight: 850;
   letter-spacing: 0.04em;
   padding: 2px 8px;
@@ -417,11 +418,11 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 10px;
   box-shadow: 0 7px 18px rgba(0, 0, 0, 0.3);
-  margin: 0 12% 4%;
+  margin: 0 5% 4%;
   padding: 7px 8px 7px;
 }
 .zone-card.has-art .zone-icon { display: none; }
-.zone-card.has-art strong { text-shadow: 0 2px 5px rgba(0, 0, 0, 0.75); }
+.zone-card.has-art strong, .zone-card.has-art .zone-game { text-shadow: 0 2px 5px rgba(0, 0, 0, 0.75); }
 .zone-card.has-art .zone-seats { color: rgba(238, 248, 251, 0.85); margin-top: 3px; }
 
 /* Layered artwork (`image` + `figures`): hex field in the coloured frame + pop-out figures.
@@ -475,10 +476,10 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 10px;
   box-shadow: 0 7px 18px rgba(0, 0, 0, 0.3);
-  margin: 0 18% 2%;
+  margin: 0 7% 2%;
   padding: 6px 8px;
 }
-.zone-card.has-layers.standalone .zone-card-copy { margin: 0 24% 1%; }
+.zone-card.has-layers.standalone .zone-card-copy { margin: 0 16% 1%; }
 .zone-card.has-layers .zone-icon { display: none; }
 .zone-card.has-layers .zone-seats { color: rgba(238, 248, 251, 0.85); margin-top: 3px; }
 
@@ -525,10 +526,11 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
 .zone-card.standalone { cursor: default; height: 72%; left: 50%; padding: 40px; top: 50%; width: 75%; }
 .zone-card.standalone:hover { filter: drop-shadow(0 10px 11px rgba(0, 0, 0, 0.3)) drop-shadow(0 0 28px color-mix(in srgb, var(--zone-color) 55%, transparent)); transform: translate(-50%, -50%); }
 .zone-card.standalone .zone-icon { font-size: clamp(48px, 6vw, 96px); }
-.zone-card.standalone strong { font-size: clamp(22px, 2.4vw, 36px); }
-.zone-card.standalone .zone-seats { font-size: 14px; }
-.zone-card.standalone .zone-days { font-size: 12px; }
-.zone-card.standalone .zone-price { font-size: 12px; }
+.zone-card.standalone strong { font-size: clamp(20px, 2.1vw, 32px); }
+.zone-card.standalone .zone-game { font-size: clamp(11px, 1vw, 14px); }
+.zone-card.standalone .zone-seats { font-size: 13px; }
+.zone-card.standalone .zone-days { font-size: 11px; }
+.zone-card.standalone .zone-price { font-size: 11px; }
 
 /* ───────────── Responsive ───────────── */
 @media (min-width: 1600px) and (min-height: 850px) {
@@ -539,9 +541,10 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
   .info-panel { max-width: 600px; }
   .info-panel h1 { font-size: clamp(64px, 4vw, 78px); }
   .zone-constellation { max-height: min(840px, calc(100vh - 120px)); max-width: min(925px, calc(min(840px, 100vh - 120px) * 760 / var(--map-h, 690))); }
-  .zone-card strong { font-size: 20px; }
-  .zone-card .zone-seats { font-size: 12px; }
-  .zone-card .zone-days { font-size: 10.5px; }
+  .zone-card strong { font-size: 17px; }
+  .zone-card .zone-game { font-size: 11px; }
+  .zone-card .zone-seats { font-size: 11px; }
+  .zone-card .zone-days, .zone-card .zone-price { font-size: 9.5px; }
 }
 
 @media (max-width: 1280px) {
@@ -594,17 +597,18 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
   .menu-toggle span { display: none; }
   .info-panel h1 { font-size: 36px; }
   .zone-constellation { width: min(473px, calc(100vw - 20px)); }
-  .zone-card { padding: 8px; }
+  .zone-card { padding: 8px 3px; }
   .zone-card .zone-icon { font-size: 18px; margin-bottom: 2px; }
-  .zone-card strong { font-size: 11px; }
-  .zone-card .zone-seats { font-size: 8.5px; margin-top: 3px; }
-  .zone-card .zone-days { font-size: 7.5px; margin-top: 3px; padding: 1px 5px; }
-  .zone-card .zone-price { font-size: 7.5px; padding: 1px 5px; }
+  .zone-card strong { font-size: 9px; }
+  .zone-card .zone-game { font-size: 6.5px; margin-top: 1px; }
+  .zone-card .zone-seats { font-size: 7.5px; margin-top: 3px; }
+  .zone-card .zone-days { font-size: 6.5px; margin-top: 3px; padding: 1px 5px; }
+  .zone-card .zone-price { font-size: 6.5px; padding: 1px 5px; }
   .zone-card .zone-tags { gap: 3px; margin-top: 3px; }
   .zone-card .zone-progress-track { display: none; }
   .info-list div { grid-template-columns: 1fr; gap: 2px; }
   .zone-card.standalone .zone-icon { font-size: 44px; }
-  .zone-card.standalone strong { font-size: 20px; }
+  .zone-card.standalone strong { font-size: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
