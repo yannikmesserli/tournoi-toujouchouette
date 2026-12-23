@@ -1,6 +1,6 @@
 ---
-title: "Tournoi d'Athénaz"
-game: "SAGA"
+title: "SAGA antique"
+game: "Tournoi Athéna"
 tagline: "Escarmouche à l'époque romaine"
 order: 8
 seats: 16
@@ -24,6 +24,45 @@ openAccess: false
 price: 20
 ---
 
-Tournoi de **SAGA**, le jeu d'escarmouche de Studio Tomahawk, à l'**époque romaine**, sur deux jours (samedi et dimanche).
+## Le tournoi
+Tournoi de **SAGA**, le jeu d'escarmouche de Studio Tomahawk, à l'**époque antique**, sur deux jours (samedi et dimanche).
+Vous pouvez jouer une bande du livret Alexandre, Hannibal ou César.
 
-Le programme, le règlement et les informations détaillées de ce tournoi seront bientôt disponibles.
+## Prêt d'armées
+Nous prêtons des armées pour ceux qui n'en n'ont pas.
+
+
+Tournoi individuel de **SAGA**, organisé dans le cadre d'un week-end consacré aux jeux de figurines. Pour cette première édition, nous proposons un format solo en **4 parties**.
+
+
+## Programme
+
+### Samedi 1er mai
+
+| Heure         | Programme                                         |
+| ------------- | ------------------------------------------------- |
+| 9h30 – 13h00  | Partie 1                                          |
+| 14h30 – 18h00 | Partie 2                                          |
+| Dès 18h00     | Soirée jeux, pour celles et ceux qui le souhaitent (modalités à venir) |
+
+Nous proposerons également de commander des pizzas ou Thaï (à confirmer, non compris dans l'inscription).
+
+### Dimanche 2 mai
+
+| Heure         | Programme                       |
+| ------------- | ------------------------------- |
+| 8h00 – 11h30  | Partie 3                        |
+| 12h30 – 16h00 | Partie 4                        |
+| 16h00         | Remise des prix et rangement    |
+
+
+## Soirées et convivialité
+
+Le vendredi et le samedi soir, des jeux de société mis à disposition par la ludothèque permettront de prolonger la journée dans une ambiance détendue.
+
+Des snacks et des boissons seront vendus à prix modiques tout au long de l'événement. Les bénéfices seront reversés à la ludothèque (à confirmer).
+
+## Inscription
+
+La participation est de **20 CHF**, à régler sur place. Les modalités de paiement seront communiquées prochainement.
+

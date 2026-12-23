@@ -1,6 +1,6 @@
 ---
-title: "Chouettehammer"
-game: "The 9th Age"
+title: "The 9th Age"
+game: "Chouettehammer"
 tagline: "Tournoi individuel en 4 parties · règles ETC"
 order: 2
 seats: 20
@@ -20,7 +20,7 @@ figures: # back to front, see src/content.config.ts
   - { src: "/hexes/the-9th-age/boar-rider.webp", x: 823, y: 428, w: 312, depth: 1.5, lift: 5, speed: 0.6, tilt: -3 }
   - { src: "/hexes/the-9th-age/orc-warrior.webp", x: 880, y: 860, w: 224, depth: 0.7, lift: 3, speed: 0.4, tilt: -2 }
 openAccess: false
-price: 50
+price: 20
 ---
 
 ## Le tournoi
@@ -39,7 +39,7 @@ Les règles officielles sont disponibles gratuitement sur [the-ninth-age.com](ht
 | 14h30 – 18h00 | Partie 2                                          |
 | Dès 18h00     | Soirée jeux, pour celles et ceux qui le souhaitent (modalités à venir) |
 
-Nous proposerons également un repas en commun dans un restaurant du village (à confirmer, non compris dans l'inscription).
+Nous proposerons également de commander des pizzas ou Thaï (à confirmer, non compris dans l'inscription).
 
 ### Dimanche 2 mai
 
@@ -61,4 +61,4 @@ Des snacks et des boissons seront vendus à prix modiques tout au long de l'év�
 
 ## Inscription
 
-La participation est de **50 CHF**, à régler sur place. Les modalités de paiement seront communiquées prochainement.
+La participation est de **20 CHF**, à régler sur place. Les modalités de paiement seront communiquées prochainement.

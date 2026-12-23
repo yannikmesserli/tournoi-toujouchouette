@@ -1,6 +1,6 @@
 ---
-title: "Opération Civetta"
-game: "Memoir '44"
+title: "Memoir'44"
+game: "Operazione Civetta"
 order: 3
 seats: 8
 registered: 0
