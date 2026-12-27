@@ -6,7 +6,7 @@
  *
  * The spreadsheet needs two tabs (the template inscriptions.xlsx already has them):
  *  - "Tournois":     Slug | Tournoi | Places | Confirmés | Liste d'attente | Places libres | E-mail organisateur
- *                    (one row per tournament with registration)
+ *                    (one row per tournament with registration; one per slot for activities with `slots`)
  *  - "Inscriptions": one row per registration, filled by this script.
  */
 

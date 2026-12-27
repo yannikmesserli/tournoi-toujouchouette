@@ -2,6 +2,8 @@
 import { event } from '../data/event';
 import { ui, type Lang } from '../i18n/ui';
 import type { Tournament } from '../lib/tournaments';
+import { seatInfo } from '../lib/seats';
+import { slotLabel, slotSlug, type Slot } from '../lib/slots';
 
 interface Props {
   lang: Lang;
@@ -15,6 +17,14 @@ const { lang, tournaments = [], fixed } = Astro.props;
 const f = ui[lang].form;
 const options = tournaments.filter(x => x.data.ready && !x.data.openAccess);
 const messages = { confirmed: f.confirmed, waitlist: f.waitlist, error: f.error, sending: f.sending };
+const titleOf = (x: Tournament) => (x.data.game ? `${x.data.title} (${x.data.game})` : x.data.title);
+// A tournament with slots registers per slot: the `tournament` field carries the slot slug (its row in the sheet).
+const slotOption = (x: Tournament, s: Slot) => {
+  const label = slotLabel(s, lang);
+  const info = seatInfo({ seats: s.seats, registered: s.registered, openAccess: false }, lang);
+  return { value: slotSlug(x.id, s), label, name: `${x.data.title} – ${label}`, prefix: `${label} · `, text: info.texts.free };
+};
+const fixedSlots = fixed?.data.slots?.map(s => slotOption(fixed, s));
 ---
 
 <form
@@ -26,14 +36,38 @@ const messages = { confirmed: f.confirmed, waitlist: f.waitlist, error: f.error,
   <input type="hidden" name="lang" value={lang} />
 
   {
-    fixed ? (
+    fixedSlots ? (
+      <label class="field full">
+        <span>{f.slot} *</span>
+        <select name="tournament" required>
+          <option value="" disabled selected>{f.chooseSlot}</option>
+          {fixedSlots.map(o => (
+            <option value={o.value} data-name={o.name} data-seats={o.value} data-seats-text="free" data-seats-prefix={o.prefix}>
+              {o.prefix + o.text}
+            </option>
+          ))}
+        </select>
+      </label>
+    ) : fixed ? (
       <input type="hidden" name="tournament" value={fixed.id} data-name={fixed.data.title} />
     ) : (
       <label class="field full">
         <span>{f.tournament} *</span>
         <select name="tournament" required>
           <option value="" disabled selected>{f.choose}</option>
-          {options.map(x => <option value={x.id}>{x.data.game ? `${x.data.title} (${x.data.game})` : x.data.title}</option>)}
+          {options.map(x =>
+            x.data.slots ? (
+              <optgroup label={titleOf(x)} data-tournament={x.id}>
+                {x.data.slots.map(s => slotOption(x, s)).map(o => (
+                  <option value={o.value} data-name={o.name} data-seats={o.value} data-seats-text="free" data-seats-prefix={o.prefix}>
+                    {o.prefix + o.text}
+                  </option>
+                ))}
+              </optgroup>
+            ) : (
+              <option value={x.id}>{titleOf(x)}</option>
+            ),
+          )}
         </select>
       </label>
     )
@@ -55,14 +89,21 @@ const messages = { confirmed: f.confirmed, waitlist: f.waitlist, error: f.error,
     <span>{f.phone}</span>
     <input name="phone" type="tel" autocomplete="tel" maxlength="40" />
   </label>
-  <label class="field">
-    <span>{f.club}</span>
-    <input name="club" maxlength="100" />
-  </label>
-  <label class="field">
-    <span>{f.faction}</span>
-    <input name="faction" maxlength="100" />
-  </label>
+  {
+    // Club and army don't apply to activities (e.g. the kids' workshop).
+    !fixed?.data.activity && (
+      <>
+        <label class="field">
+          <span>{f.club}</span>
+          <input name="club" maxlength="100" />
+        </label>
+        <label class="field">
+          <span>{f.faction}</span>
+          <input name="faction" maxlength="100" />
+        </label>
+      </>
+    )
+  }
   <label class="field full">
     <span>{f.comment}</span>
     <textarea name="comment" rows="3" maxlength="1000"></textarea>
@@ -95,10 +136,12 @@ const messages = { confirmed: f.confirmed, waitlist: f.waitlist, error: f.error,
     const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const select = form.querySelector<HTMLSelectElement>('select[name=tournament]');
     const fixed = form.querySelector<HTMLInputElement>('input[name=tournament]');
-    const tournamentName = () => fixed?.dataset.name ?? select?.selectedOptions[0]?.textContent ?? '';
+    const tournamentName = () =>
+      fixed?.dataset.name ?? select?.selectedOptions[0]?.dataset.name ?? select?.selectedOptions[0]?.textContent ?? '';
 
     // Preselect the tournament when coming from a tournament page link (?tournoi=<slug>).
     const wanted = new URLSearchParams(location.search).get('tournoi');
+    // (A tournament with slots has no option of its own: its slot still has to be chosen.)
     if (select && wanted && [...select.options].some(o => o.value === wanted)) select.value = wanted;
 
     const show = (text: string, kind: 'ok' | 'warn' | 'error' | '') => {

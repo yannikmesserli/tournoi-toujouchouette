@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { slotId } from './lib/slots';
 
 /**
  * Each tournament is a folder in src/content/tournaments/<slug>/ with:
@@ -20,12 +21,33 @@ const tournaments = defineCollection({
     tagline: z.string().optional(),
     /** Display order; the first 7 fill the hex map (7th = centre hex). */
     order: z.number(),
-    /** Total number of seats. */
-    seats: z.number().int().positive(),
-    /** Number of seats already taken. */
+    /** Total number of seats. Omit when `slots` are set: it is then the sum of their seats. */
+    seats: z.number().int().positive().optional(),
+    /** Number of seats already taken (with `slots`: the sum of theirs). */
     registered: z.number().int().nonnegative().default(0),
+    /**
+     * Optional time slots (e.g. workshop sessions), each with its own seats and registrations.
+     * Each slot's slug is `<tournament slug>-<day>-<start>`, e.g. `jeu-de-role-sam-1030`: that's the
+     * `Slug` of its row in the registrations sheet's "Tournois" tab.
+     */
+    slots: z
+      .array(
+        z.object({
+          day: z.enum(['ven', 'sam', 'dim']),
+          /** "10:30" */
+          start: z.string().regex(/^\d{2}:\d{2}$/),
+          end: z.string().regex(/^\d{2}:\d{2}$/),
+          seats: z.number().int().positive(),
+          /** Seats already taken (fallback while the live counts load). */
+          registered: z.number().int().nonnegative().default(0),
+        }),
+      )
+      .min(1)
+      .optional(),
     /** Open access (e.g. board games): seats are indicative, no registration needed. */
     openAccess: z.boolean().default(false),
+    /** An activity (e.g. a kids' workshop) rather than a tournament: changes the page wording. */
+    activity: z.boolean().default(false),
     /** Days the tournament runs. */
     days: z.array(z.enum(['ven', 'sam', 'dim'])).min(1),
     /** Hex accent colour. */
@@ -74,8 +96,24 @@ const tournaments = defineCollection({
     ready: z.boolean().default(true),
     /** Optional external registration link. */
     registrationUrl: z.string().url().optional(),
-  }),
+  })
+    .superRefine((d, ctx) => {
+      if (!d.slots && d.seats === undefined) ctx.addIssue({ code: 'custom', path: ['seats'], message: 'seats is required (or set slots)' });
+      if (d.slots && d.seats !== undefined) ctx.addIssue({ code: 'custom', path: ['seats'], message: 'omit seats when slots are set: the total is their sum' });
+      const ids = d.slots?.map(slotId) ?? [];
+      ids.forEach((id, i) => {
+        if (ids.indexOf(id) !== i) ctx.addIssue({ code: 'custom', path: ['slots', i], message: `duplicate slot ${id}` });
+      });
+    })
+    // With slots, the totals are the sums of the slots.
+    .transform(d =>
+      d.slots
+        ? { ...d, seats: sum(d.slots.map(s => s.seats)), registered: sum(d.slots.map(s => s.registered)) }
+        : { ...d, seats: d.seats! },
+    ),
 });
+
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 /** English translations: only the text, everything else comes from fr.md. */
 const tournamentsEn = defineCollection({

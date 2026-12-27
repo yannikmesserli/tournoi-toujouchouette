@@ -6,6 +6,8 @@ import RegistrationForm from './RegistrationForm.astro';
 import { event, DAY_ORDER } from '../data/event';
 import { formatDays, priceLabel, seatInfo, type Tournament } from '../lib/tournaments';
 import { ui, routes, LANGS, type Lang } from '../i18n/ui';
+import { slotSlug, slotSlugs, slotTime } from '../lib/slots';
+import { seatInfo as slotSeats } from '../lib/seats';
 
 interface Props {
   lang: Lang;
@@ -17,7 +19,8 @@ interface Props {
 const { lang, tournament, prev, next } = Astro.props;
 const t = ui[lang];
 const tt = t.tournament;
-const { title, game, tagline, color, days, openAccess, registrationUrl, price } = tournament.data;
+const { title, game, tagline, color, days, openAccess, activity, slots, registrationUrl, price } = tournament.data;
+const wording = activity ? tt.activity : { label: tt.tournament, registerTitle: tt.registerTitle, registerCta: tt.registerCta, description: tt.description };
 const priceText = priceLabel(tournament, lang);
 const { Content } = await render(tournament.body);
 const seats = seatInfo(tournament, lang);
@@ -31,6 +34,8 @@ const registerHref = registrationUrl
     : undefined;
 const registerAttrs = registrationUrl ? { target: '_blank', rel: 'noopener' } : { 'data-open-registration': '' };
 const dayLabel = formatDays(days, lang);
+// Slots grouped by day, in day order (the day cell spans its slots' rows).
+const slotDays = DAY_ORDER.map(day => ({ day, slots: (slots ?? []).filter(s => s.day === day) })).filter(d => d.slots.length);
 const dayDates = DAY_ORDER.filter(d => days.includes(d)).map(d => t.days[d].date);
 const alternates = Object.fromEntries(LANGS.map(l => [l, routes.tournament(l, tournament.id)])) as Record<Lang, string>;
 ---
@@ -40,13 +45,13 @@ const alternates = Object.fromEntries(LANGS.map(l => [l, routes.tournament(l, to
   lang={lang}
   alternates={alternates}
   title={`${title} · ${t.eventName} ${t.organizerShort}`}
-  description={tt.description(game ? `${title} (${game})` : title, dayLabel)}
+  description={wording.description(game ? `${title} (${game})` : title, dayLabel)}
 >
   <section class="overview-view tournament-view" style={`--zone-color:${color}`}>
     <div class="info-panel">
       <section class="info-section hero">
         <a class="back-button" href={`${routes.home(lang)}#tournois`}><span aria-hidden="true">←</span> {tt.allTournaments}</a>
-        <p class="eyebrow">{openAccess ? tt.openArea : tt.tournament} · {dayLabel}</p>
+        <p class="eyebrow">{openAccess ? tt.openArea : wording.label} · {dayLabel}</p>
         <h1>{title}</h1>
         {game && <p class="tournament-game">{game}</p>}
         {tagline && <p class="overview-intro">{tagline}</p>}
@@ -62,7 +67,7 @@ const alternates = Object.fromEntries(LANGS.map(l => [l, routes.tournament(l, to
           </div>
           <div class="fact-card">
             <span class="fact-icon" aria-hidden="true">🪑</span>
-            <span data-seats={openAccess ? undefined : tournament.id}>
+            <span data-seats={openAccess ? undefined : tournament.id} data-seats-slots={openAccess ? undefined : slotSlugs(tournament.id, slots)}>
               <small>{tt.seats}</small>
               <strong data-seats-text="fact">{seats.texts.fact}</strong>
               <span data-seats-text="factTotal">{seats.texts.factTotal}</span>
@@ -107,9 +112,49 @@ const alternates = Object.fromEntries(LANGS.map(l => [l, routes.tournament(l, to
       </section>
 
       {
+        slotDays.length > 0 && (
+          <section class="info-section prose slots-section">
+            <h2>{t.slots.title}</h2>
+            <table class="slots-table">
+              <thead>
+                <tr>
+                  <th>{t.slots.day}</th>
+                  <th>{t.slots.hours}</th>
+                  <th>{t.slots.seats}</th>
+                  {registerHref && <th><span class="sr-only">{tt.register}</span></th>}
+                </tr>
+              </thead>
+              <tbody>
+                {slotDays.map(({ day, slots: daySlots }) =>
+                  daySlots.map((s, i) => {
+                    const slug = slotSlug(tournament.id, s);
+                    const info = slotSeats({ seats: s.seats, registered: s.registered, openAccess: false }, lang);
+                    return (
+                      <tr class:list={{ full: info.full, 'day-start': i === 0 }} data-seats={slug}>
+                        {i === 0 && <th scope="rowgroup" rowspan={daySlots.length}>{t.days[day].long}</th>}
+                        <td>{slotTime(s, lang)}</td>
+                        <td class="slot-seats" data-seats-text="row">{info.texts.row}</td>
+                        {registerHref && (
+                          <td class="slot-action">
+                            <a class="button" href={registerHref} {...registerAttrs} data-slot={slug}>
+                              {t.slots.register} <span aria-hidden="true">→</span>
+                            </a>
+                          </td>
+                        )}
+                      </tr>
+                    );
+                  }),
+                )}
+              </tbody>
+            </table>
+          </section>
+        )
+      }
+
+      {
         registerHref && (
           <section class="register-cta">
-            <p>{tt.registerCta(title)}</p>
+            <p>{wording.registerCta(title)}</p>
             <a class="button primary" href={registerHref} {...registerAttrs}>
               {tt.register} <span aria-hidden="true">→</span>
             </a>
@@ -144,7 +189,7 @@ const alternates = Object.fromEntries(LANGS.map(l => [l, routes.tournament(l, to
       >
         <header>
           <div>
-            <p class="eyebrow">{tt.registerTitle}</p>
+            <p class="eyebrow">{wording.registerTitle}</p>
             <h2 id="registration-dialog-title">{title}</h2>
             <p class="muted">{dayLabel} · {dayDates.join(', ')} {event.year}</p>
           </div>
@@ -164,6 +209,9 @@ const alternates = Object.fromEntries(LANGS.map(l => [l, routes.tournament(l, to
     for (const button of document.querySelectorAll<HTMLAnchorElement>('[data-open-registration]')) {
       button.addEventListener('click', e => {
         e.preventDefault();
+        // Slot rows preselect their slot in the form's slot picker.
+        const picker = dialog.querySelector<HTMLSelectElement>('select[name=tournament]');
+        if (picker && button.dataset.slot) picker.value = button.dataset.slot;
         dialog.showModal();
       });
     }

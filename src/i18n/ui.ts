@@ -23,6 +23,18 @@ type Dict = {
     full: string;
     openShort: string;
   };
+  slots: {
+    /** "10:30" → "10h30" */
+    time: (hhmm: string) => string;
+    title: string;
+    day: string;
+    hours: string;
+    seats: string;
+    /** "3 places libres" (slot picker), or "Complet · liste d'attente". */
+    free: (n: number) => string;
+    fullWaitlist: string;
+    register: string;
+  };
   price: {
     label: string;
     amount: (chf: number) => string;
@@ -91,10 +103,19 @@ type Dict = {
     others: string;
     notTranslated: string;
     description: (title: string, days: string) => string;
+    /** Wording for activities (`activity: true`, e.g. a kids' workshop) instead of tournaments. */
+    activity: {
+      label: string;
+      registerTitle: string;
+      registerCta: (title: string) => string;
+      description: (title: string, days: string) => string;
+    };
   };
   form: {
     tournament: string;
     choose: string;
+    slot: string;
+    chooseSlot: string;
     firstName: string;
     lastName: string;
     email: string;
@@ -147,6 +168,16 @@ export const ui: Record<Lang, Dict> = {
       full: 'Complet',
       openShort: 'Accès libre',
     },
+    slots: {
+      time: hhmm => hhmm.replace(':', 'h'),
+      title: 'Créneaux',
+      day: 'Jour',
+      hours: 'Horaire',
+      seats: 'Places prises',
+      free: n => (n === 1 ? '1 place libre' : `${n} places libres`),
+      fullWaitlist: "Complet · liste d'attente",
+      register: "S'inscrire",
+    },
     price: {
       label: 'Prix',
       amount: n => `${n} CHF`,
@@ -158,7 +189,7 @@ export const ui: Record<Lang, Dict> = {
     home: {
       eyebrow: 'La Ludothèque Toujouchouette présente',
       intro:
-        'Trois jours de jeu à Préverenges, au bord du Léman : tournois de figurines et de jeux de plateau, puzzles, exposants et un grand espace de jeux de société en accès libre.',
+        'Trois jours de jeu à Préverenges, au bord du Léman : tournois de figurines et de jeux de plateau, initiation au jeu de rôle pour les enfants, exposants et un grand espace de jeux de société en accès libre.',
       factWhen: 'Quand',
       factWhenDetail: 'De 17h00 le vendredi à 16h00 le dimanche',
       factWhere: 'Où',
@@ -220,10 +251,18 @@ export const ui: Record<Lang, Dict> = {
       others: 'Autres tournois',
       notTranslated: '',
       description: (title, days) => `Tournoi ${title} — ${days} — Week-end jeux & tournois 2027 à Préverenges.`,
+      activity: {
+        label: 'Atelier',
+        registerTitle: "Inscription à l'atelier",
+        registerCta: title => `Envie de participer à l'atelier ${title} ?`,
+        description: (title, days) => `Atelier ${title} — ${days} — Week-end jeux & tournois 2027 à Préverenges.`,
+      },
     },
     form: {
       tournament: 'Tournoi',
       choose: 'Choisissez un tournoi…',
+      slot: 'Créneau',
+      chooseSlot: 'Choisissez un créneau…',
       firstName: 'Prénom',
       lastName: 'Nom',
       email: 'E-mail',
@@ -235,9 +274,9 @@ export const ui: Record<Lang, Dict> = {
         "J'accepte que mes données soient utilisées par la Ludothèque Toujouchouette pour l'organisation du tournoi.",
       submit: "S'inscrire",
       sending: 'Envoi en cours…',
-      confirmed: 'Merci ! Votre inscription au tournoi {tournament} est enregistrée.',
+      confirmed: 'Merci ! Votre inscription à « {tournament} » est enregistrée.',
       waitlist:
-        "Le tournoi {tournament} est complet : vous êtes inscrit·e sur la liste d'attente, nous vous contacterons si une place se libère.",
+        "« {tournament} » est complet : vous êtes inscrit·e sur la liste d'attente, nous vous contacterons si une place se libère.",
       error: "Oups, l'inscription n'a pas pu être envoyée. Réessayez dans un instant ou contactez-nous.",
     },
     mapLabel: 'Tournois du week-end',
@@ -276,6 +315,16 @@ export const ui: Record<Lang, Dict> = {
       full: 'Full',
       openShort: 'Free access',
     },
+    slots: {
+      time: hhmm => hhmm,
+      title: 'Time slots',
+      day: 'Day',
+      hours: 'Time',
+      seats: 'Seats taken',
+      free: n => (n === 1 ? '1 seat left' : `${n} seats left`),
+      fullWaitlist: 'Full · waiting list',
+      register: 'Register',
+    },
     price: {
       label: 'Price',
       amount: n => `CHF ${n}`,
@@ -287,7 +336,7 @@ export const ui: Record<Lang, Dict> = {
     home: {
       eyebrow: 'Ludothèque Toujouchouette presents',
       intro:
-        'Three days of gaming in Préverenges, on the shores of Lake Geneva: miniature and board game tournaments, puzzles, exhibitors and a large free-access board game area.',
+        'Three days of gaming in Préverenges, on the shores of Lake Geneva: miniature and board game tournaments, a role-playing initiation for kids, exhibitors and a large free-access board game area.',
       factWhen: 'When',
       factWhenDetail: 'From 5 pm on Friday to 4 pm on Sunday',
       factWhere: 'Where',
@@ -349,10 +398,18 @@ export const ui: Record<Lang, Dict> = {
       others: 'Other tournaments',
       notTranslated: 'This page is not yet available in English — showing the French version.',
       description: (title, days) => `${title} tournament — ${days} — Games & Tournament Weekend 2027 in Préverenges.`,
+      activity: {
+        label: 'Workshop',
+        registerTitle: 'Workshop registration',
+        registerCta: title => `Want to join the ${title} workshop?`,
+        description: (title, days) => `${title} workshop — ${days} — Games & Tournament Weekend 2027 in Préverenges.`,
+      },
     },
     form: {
       tournament: 'Tournament',
       choose: 'Choose a tournament…',
+      slot: 'Time slot',
+      chooseSlot: 'Choose a time slot…',
       firstName: 'First name',
       lastName: 'Last name',
       email: 'E-mail',

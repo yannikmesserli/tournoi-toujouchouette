@@ -8,6 +8,9 @@
  *     [data-seats-text=key] inside (or on) the root; text replaced, key ∈ seatInfo().texts
  *     [data-seats-bar]      inside the root; width set to the percentage of seats taken
  *   [data-seats-aria]       optional on the root: prefix of its aria-label
+ *   [data-seats-slots]      optional on the root: space-separated slot slugs; the counts are then the
+ *                           sums over these slots (a tournament with `slots` has no row of its own)
+ *   [data-seats-prefix]     optional on a text element: kept in front of the replaced text
  * If the request fails, the build-time numbers simply stay.
  */
 import { event } from '../data/event';
@@ -35,14 +38,24 @@ export async function initLiveSeats() {
   }
 
   for (const root of roots) {
-    const t = live[root.dataset.seats!];
+    const slots = root.dataset.seatsSlots?.split(' ').map(slug => live[slug]);
+    const t = slots
+      ? slots.every(Boolean)
+        ? { seats: sum(slots.map(x => x.seats)), confirmed: sum(slots.map(x => x.confirmed)) }
+        : undefined
+      : live[root.dataset.seats!];
     if (!t || !t.seats) continue;
     const info = seatInfo({ seats: t.seats, registered: t.confirmed, openAccess: false }, lang);
 
     root.classList.toggle('full', info.full);
     const texts = [root, ...root.querySelectorAll<HTMLElement>('[data-seats-text]')].filter(el => el.dataset.seatsText);
-    for (const el of texts) el.textContent = info.texts[el.dataset.seatsText as SeatTextKey] ?? el.textContent;
+    for (const el of texts) {
+      const text = info.texts[el.dataset.seatsText as SeatTextKey];
+      if (text !== undefined) el.textContent = (el.dataset.seatsPrefix ?? '') + text;
+    }
     for (const bar of root.querySelectorAll<HTMLElement>('[data-seats-bar]')) bar.style.width = `${info.percentTaken}%`;
     if (root.dataset.seatsAria) root.setAttribute('aria-label', root.dataset.seatsAria + info.texts.hex);
   }
 }
+
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);

@@ -47,6 +47,22 @@ web app, which appends a row to a Google Sheet. No server, no API key in the web
    Commit and push — Netlify rebuilds, the form appears, and each tournament page's
    *S'inscrire* button links to it with the tournament preselected.
 
+## Activities with time slots
+
+An activity with several sessions (e.g. the kids' role-playing workshop, `jeu-de-role`) lists them
+under `slots:` in its `fr.md`. Each slot takes registrations on its own, so it needs **its own row**
+in the `Tournois` tab, with the slug `<folder>-<day>-<start>` and its own `Places`:
+
+| Slug | Tournoi | Places |
+| --- | --- | --- |
+| `jeu-de-role-sam-1030` | Initiation au jeu de rôle – Samedi 10h30 – 12h00 | 5 |
+| `jeu-de-role-sam-1300` | Initiation au jeu de rôle – Samedi 13h00 – 14h30 | 5 |
+| … | … | … |
+
+There is no row for `jeu-de-role` itself: the website adds the slots up for the activity's total.
+The form offers a slot picker and sends the chosen slot's slug. Adding, moving or removing a slot in
+`fr.md` changes its slug, so update the sheet rows to match.
+
 ## Day to day
 
 - Each registration lands in `Inscriptions` with status **Confirmé**, or **Liste d'attente** when the

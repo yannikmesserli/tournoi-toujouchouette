@@ -517,6 +517,24 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
 .prose table { margin: 0 0 8px; }
 .prose th { color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
 .prose td:last-child:not(:first-child) { font-variant-numeric: tabular-nums; }
+.prose-aside {
+  background: color-mix(in srgb, var(--zone-color) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--zone-color) 45%, transparent);
+  border-left-width: 4px;
+  border-radius: 10px;
+  margin: 24px 0;
+  padding: 14px 18px;
+}
+.prose-aside p { margin: 0; }
+.prose-aside p + p { margin-top: 6px; }
+.prose-aside-title { color: color-mix(in srgb, var(--zone-color) 55%, white); font-weight: 800; }
+.slots-table td, .slots-table th { vertical-align: middle; }
+.slots-table tbody th { color: var(--ink); font-size: 14px; font-weight: 800; letter-spacing: 0; text-transform: none; }
+.slots-table .slot-seats { font-variant-numeric: tabular-nums; }
+.slots-table tr.full .slot-seats { color: var(--muted); }
+.slots-table .slot-action { text-align: right; width: 1%; white-space: nowrap; }
+.slots-table .slot-action .button { font-size: 12px; padding: 6px 10px; }
+.sr-only { clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
 .tournament-pager { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; margin-top: 48px; }
 .tournament-pager a { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(149, 213, 222, 0.14); border-radius: 12px; color: var(--ink); padding: 10px 14px; text-decoration: none; }
 .tournament-pager a:last-child { text-align: right; }

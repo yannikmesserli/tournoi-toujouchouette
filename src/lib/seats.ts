@@ -26,6 +26,8 @@ export function seatInfo({ seats, registered, openAccess }: SeatInput, lang: Lan
       row: openAccess ? s.openShort : full ? s.full : `${taken} / ${seats}`,
       fact: openAccess ? s.openShort : full ? s.full : tt.seatsTaken(taken),
       factTotal: openAccess ? tt.seatsApprox(seats) : tt.seatsTotal(seats),
+      /** "3 places libres" / "Complet · liste d'attente" (slot picker). */
+      free: full ? ui[lang].slots.fullWaitlist : ui[lang].slots.free(free),
     },
   };
 }

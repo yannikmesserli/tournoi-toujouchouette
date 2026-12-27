@@ -1,6 +1,7 @@
 ---
 import { formatDays, priceLabel, seatInfo, type Tournament } from '../lib/tournaments';
 import { ui, url, routes, type Lang } from '../i18n/ui';
+import { slotSlugs } from '../lib/slots';
 
 interface Props {
   tournament: Tournament;
@@ -38,6 +39,7 @@ const ariaPrefix = [title, game, dayLabel, price].filter(Boolean).join(' — ') 
   aria-label={standalone ? undefined : ariaPrefix + statusLabel}
   aria-disabled={!ready && !standalone ? 'true' : undefined}
   data-seats={live ? tournament.id : undefined}
+  data-seats-slots={live ? slotSlugs(tournament.id, tournament.data.slots) : undefined}
   data-seats-aria={live && !standalone ? ariaPrefix : undefined}
 >
   {
