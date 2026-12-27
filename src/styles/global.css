@@ -505,6 +505,7 @@ a.fact-card:hover, a.fact-card:focus-visible { background: linear-gradient(135de
 .tournament-view .fact-card small { color: color-mix(in srgb, var(--zone-color) 65%, white); }
 .tournament-view .fact-card.fact-price { background: linear-gradient(135deg, rgba(255, 199, 44, 0.2), rgba(4, 22, 31, 0.9)); border-color: rgba(255, 199, 44, 0.6); }
 .tournament-view .fact-card.fact-price small { color: var(--gold); }
+.tournament-view .fact-card.fact-ages strong { color: color-mix(in srgb, var(--zone-color) 40%, white); font-size: 22px; }
 .tournament-view .fact-card.fact-price strong { color: #ffe08a; font-size: 22px; }
 .seat-track { background: rgba(255, 255, 255, 0.1); border-radius: 8px; display: block; height: 5px; margin-top: 8px !important; overflow: hidden; }
 .seat-track i { background: var(--zone-color); display: block; height: 100%; }

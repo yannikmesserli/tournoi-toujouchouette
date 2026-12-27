@@ -5,7 +5,7 @@ tagline: "Workshop for kids aged 5 to 12"
 
 ## The workshop
 
-With **Château Aventure** and **Karak**, discover fantasy worlds full of mysterious creatures, hidden treasures and challenges to overcome!
+A workshop for **kids aged 5 to 12**. With **Château Aventure** and **Karak**, discover fantasy worlds full of mysterious creatures, hidden treasures and challenges to overcome!
 
 Kids play heroes, explore dungeons, solve riddles and live extraordinary adventures. A playful introduction that develops their imagination, team spirit and decision-making.
 

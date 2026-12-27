@@ -19,7 +19,7 @@ interface Props {
 const { lang, tournament, prev, next } = Astro.props;
 const t = ui[lang];
 const tt = t.tournament;
-const { title, game, tagline, color, days, openAccess, activity, slots, registrationUrl, price } = tournament.data;
+const { title, game, tagline, color, days, openAccess, activity, slots, ages, registrationUrl, price } = tournament.data;
 const wording = activity ? tt.activity : { label: tt.tournament, registerTitle: tt.registerTitle, registerCta: tt.registerCta, description: tt.description };
 const priceText = priceLabel(tournament, lang);
 const { Content } = await render(tournament.body);
@@ -91,6 +91,18 @@ const alternates = Object.fromEntries(LANGS.map(l => [l, routes.tournament(l, to
               )
             }
           </div>
+          {
+            ages && (
+              <div class="fact-card fact-ages">
+                <span class="fact-icon" aria-hidden="true">🧒</span>
+                <span>
+                  <small>{tt.ages.label}</small>
+                  <strong>{tt.ages.value(ages.min, ages.max)}</strong>
+                  <span>{tt.ages.detail(ages.min, ages.max)}</span>
+                </span>
+              </div>
+            )
+          }
           {
             priceText && (
               <div class="fact-card fact-price">

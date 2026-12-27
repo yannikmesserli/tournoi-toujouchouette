@@ -29,6 +29,7 @@ figures: # back to front, see src/content.config.ts
   - { src: "/hexes/jeu-de-role/goblin.webp", x: 735, y: 720, w: 175, depth: 1.5, lift: 7, speed: 0.44, tilt: 8 }
   - { src: "/hexes/jeu-de-role/archer.webp", x: 631, y: 752, w: 155, depth: 1.7, lift: 6, speed: 0.52, tilt: 5 }
   - { src: "/hexes/jeu-de-role/potion.webp", x: 535, y: 872, w: 100, depth: 1.9, lift: 9, speed: 0.38, tilt: -14 }
+ages: { min: 5, max: 12 }
 activity: true
 openAccess: false
 price: 30
@@ -36,7 +37,7 @@ price: 30
 
 ## L'atelier
 
-Avec **Château Aventure** et **Karak**, découvrez des univers fantastiques peuplés de créatures mystérieuses, de trésors cachés et de défis à relever !
+Un atelier réservé aux **enfants de 5 à 12 ans**. Avec **Château Aventure** et **Karak**, découvrez des univers fantastiques peuplés de créatures mystérieuses, de trésors cachés et de défis à relever !
 
 Les enfants incarnent des héros, explorent des donjons, résolvent des énigmes et vivent des aventures extraordinaires. Une initiation ludique pour développer leur imagination, leur esprit d'équipe et leur capacité à prendre des décisions.
 

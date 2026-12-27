@@ -102,6 +102,7 @@ type Dict = {
     next: string;
     others: string;
     notTranslated: string;
+    ages: { label: string; value: (min: number, max: number) => string; detail: (min: number, max: number) => string };
     description: (title: string, days: string) => string;
     /** Wording for activities (`activity: true`, e.g. a kids' workshop) instead of tournaments. */
     activity: {
@@ -235,6 +236,11 @@ export const ui: Record<Lang, Dict> = {
     },
     tournament: {
       allTournaments: 'Tous les tournois',
+      ages: {
+        label: 'Âge',
+        value: (min, max) => `${min} à ${max} ans`,
+        detail: (min, max) => `Pour les enfants de ${min} à ${max} ans`,
+      },
       tournament: 'Tournoi',
       openArea: 'Espace libre',
       dates: 'Dates',
@@ -382,6 +388,11 @@ export const ui: Record<Lang, Dict> = {
     },
     tournament: {
       allTournaments: 'All tournaments',
+      ages: {
+        label: 'Age',
+        value: (min, max) => `${min} to ${max} years old`,
+        detail: (min, max) => `For kids aged ${min} to ${max}`,
+      },
       tournament: 'Tournament',
       openArea: 'Open area',
       dates: 'Dates',
