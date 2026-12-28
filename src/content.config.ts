@@ -46,8 +46,6 @@ const tournaments = defineCollection({
       .optional(),
     /** Open access (e.g. board games): seats are indicative, no registration needed. */
     openAccess: z.boolean().default(false),
-    /** Age range of the participants (e.g. a kids' workshop), shown as a fact card on the page. */
-    ages: z.object({ min: z.number().int().nonnegative(), max: z.number().int().positive() }).optional(),
     /** An activity (e.g. a kids' workshop) rather than a tournament: changes the page wording. */
     activity: z.boolean().default(false),
     /** Days the tournament runs. */
